@@ -1,0 +1,98 @@
+Here’s a beginner-friendly version of a Graphical Password Authentication System using HTML, CSS, and JavaScript (not Java). This system lets users select a sequence of images as their password.
+
+🧩 Project Overview
+- Goal: Let users select 3 images in a specific order as their password.
+- Frontend only: No backend or database—just basic logic to simulate authentication.
+
+🖼️ 1. HTML (Image Grid & Buttons)
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Graphical Password Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h2>Graphical Password Authentication</h2>
+  <div class="image-grid">
+    <img src="img1.jpg" onclick="selectImage(1)">
+    <img src="img2.jpg" onclick="selectImage(2)">
+    <img src="img3.jpg" onclick="selectImage(3)">
+    <img src="img4.jpg" onclick="selectImage(4)">
+    <img src="img5.jpg" onclick="selectImage(5)">
+    <img src="img6.jpg" onclick="selectImage(6)">
+  </div>
+  <button onclick="authenticate()">Login</button>
+  <p id="message"></p>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+
+
+🎨 2. CSS (Basic Styling)
+body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background-color: #f4f4f4;
+}
+
+.image-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 100px);
+  gap: 10px;
+  justify-content: center;
+  margin: 20px;
+}
+
+.image-grid img {
+  width: 100px;
+  height: 100px;
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+
+.image-grid img.selected {
+  border: 2px solid green;
+}
+
+button {
+  padding: 10px 20px;
+  font-size: 16px;
+}
+
+
+
+🧠 3. JavaScript (Password Logic)
+let selectedImages = [];
+const correctPassword = [2, 5, 3]; // Example password sequence
+
+function selectImage(id) {
+  const img = document.querySelector(`img[src='img${id}.jpg']`);
+  if (!selectedImages.includes(id)) {
+    selectedImages.push(id);
+    img.classList.add("selected");
+  }
+}
+
+function authenticate() {
+  const message = document.getElementById("message");
+  if (selectedImages.length !== correctPassword.length) {
+    message.textContent = "Please select 3 images.";
+    return;
+  }
+
+  const isMatch = selectedImages.every((val, index) => val === correctPassword[index]);
+  message.textContent = isMatch ? "Access Granted ✅" : "Access Denied ❌";
+  selectedImages = [];
+  document.querySelectorAll("img").forEach(img => img.classList.remove("selected"));
+}
+
+
+
+🧪 Next Steps
+- Replace img1.jpg to img6.jpg with your own image files.
+- You can expand this by storing passwords in a backend (PHP/MySQL).
+- Add registration flow to let users set their own image sequence.
+Would you like help adding backend support or turning this into a login system with PHP and MySQL?

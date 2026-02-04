@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Graphical Password Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h2>Graphical Password Authentication</h2>
+  <div class="image-grid">
+    <img src="img1.jpg" onclick="selectImage(1)">
+    <img src="img2.jpg" onclick="selectImage(2)">
+    <img src="img3.jpg" onclick="selectImage(3)">
+    <img src="img4.jpg" onclick="selectImage(4)">
+    <img src="img5.jpg" onclick="selectImage(5)">
+    <img src="img6.jpg" onclick="selectImage(6)">
+  </div>
+  <button onclick="authenticate()">Login</button>
+  <p id="message"></p>
+
+  <script src="script.js"></script>
+</body>
+</html>
